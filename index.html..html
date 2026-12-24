@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>For Shallu 💕</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 20px; background: #fff0f5; font-family: Arial, sans-serif; color: #633044; }
+    .card { width: min(100%, 390px); padding: 34px 22px; text-align: center; background: white; border-radius: 22px; box-shadow: 0 8px 30px rgba(180,65,105,.12); }
+    .heart { font-size: 44px; margin-bottom: 12px; }
+    h1 { color: #d94b7a; font-size: 27px; margin: 0 0 14px; }
+    p { font-size: 17px; line-height: 1.5; min-height: 52px; margin: 0 0 25px; }
+    .buttons { display: flex; justify-content: center; gap: 14px; min-height: 48px; }
+    button { border: 0; border-radius: 24px; padding: 12px 26px; font-size: 16px; font-weight: 700; cursor: pointer; }
+    #yes { background: #e95789; color: white; }
+    #no { background: #f3e8ed; color: #74485a; }
+    #message { display: none; color: #d94b7a; font-size: 25px; font-weight: 700; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="heart">💗</div>
+    <h1 id="question">Shallu, do you love me? 🥹</h1>
+    <p id="subtext">Please choose honestly 🙈</p>
+    <div class="buttons" id="buttons">
+      <button id="yes">Yes 💕</button>
+      <button id="no">No</button>
+    </div>
+    <div id="message">I know you love me🥹💕</div>
+  </main>
+  <script>
+    const questions = [
+      ["Shallu, do you love me? 🥹", "Please choose honestly 🙈"],
+      ["Please think twice 🥺", "Are you sure you don't love me?"],
+      ["One more chance, Shallu 🥹", "Do you really want to say no?"],
+      ["Last question, pakka? 🥺💕", "Will you still say no to me?"]
+    ];
+    let step = 0;
+    const question = document.getElementById('question');
+    const subtext = document.getElementById('subtext');
+    const yes = document.getElementById('yes');
+    const no = document.getElementById('no');
+    const buttons = document.getElementById('buttons');
+    const message = document.getElementById('message');
+    function showQuestion() {
+      question.textContent = questions[step][0];
+      subtext.textContent = questions[step][1];
+    }
+    yes.addEventListener('click', () => {
+      question.style.display = 'none';
+      subtext.style.display = 'none';
+      buttons.style.display = 'none';
+      message.style.display = 'block';
+    });
+    no.addEventListener('click', () => {
+      if (step < 3) { step++; showQuestion(); }
+      else { moveNo(); }
+    });
+    function moveNo() {
+      no.style.position = 'fixed';
+      const maxX = Math.max(10, window.innerWidth - no.offsetWidth - 10);
+      const maxY = Math.max(10, window.innerHeight - no.offsetHeight - 10);
+      no.style.left = Math.floor(Math.random() * maxX) + 'px';
+      no.style.top = Math.floor(Math.random() * maxY) + 'px';
+    }
+    no.addEventListener('pointerenter', () => { if (step === 3) moveNo(); });
+  </script>
+</body>
+</html>
